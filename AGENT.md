@@ -9,6 +9,7 @@ This document governs all AI agents and human contributors working inside `3D_Pr
 - **Barriers Are Hard Stops:** Every development phase (Phases 0–6 in `SPECIFICATION.md`) has quantitative validation metrics enforced by `scripts/check_phase_gate.py --phase <N>`.
 - **Never Sidestep Validation:** You MUST NOT advance to Phase $N+1$, weaken a numerical tolerance, skip a failing test, or mock away a physics check without explicit written approval from the repository owner.
 - **Fundamental Physics First:** Always verify exact analytical solutions (patch tests, cantilever, Lamé cylinder, elastic wave speed) before claiming experimental agreement on 3D-printed benchmarks.
+- **Zero-Curve-Fit Validation Rule:** Validation gates must NEVER be satisfied by iterating or tuning solver/material fudge factors to fit the validation samples. Analytical gates have zero tunable parameters; physical dog-bone benchmarks (Phase 3) must be evaluated as blind out-of-sample forward predictions using published intrinsic constants.
 
 ---
 
