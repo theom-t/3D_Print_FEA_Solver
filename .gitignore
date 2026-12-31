@@ -1,0 +1,31 @@
+# Python & Virtual Environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Tooling Caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large Generated Outputs & Downloaded Benchmark Raw Data
+*.vtu
+*.vtk
+*.vtp
+*.pvd
+benchmarks/data/
+!benchmarks/data/.gitkeep

@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "print-fea"
+version = "0.1.0"
+description = "JAX GPU-accelerated, matrix-free orthotropic FEA solver for 3D-printed parts from slicer G-code."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "jax>=0.4.35",
+    "numpy>=2.0.0",
+    "pydantic>=2.9.0",
+    "scipy>=1.14.0",
+]
+
+[project.optional-dependencies]
+cuda = [
+    "jax[cuda12]>=0.4.35",
+]
+io = [
+    "meshio>=5.3.5",
+]
+dev = [
+    "mypy>=1.13.0",
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/print_fea"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+
+[[tool.mypy.overrides]]
+module = ["jax.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "unit: fast isolated unit tests",
+    "regression: golden numerical regression tests",
+    "validation: analytical or physical benchmark validation tests",
+    "jax: tests requiring JAX runtime (Linux / non-WDAC host)",
+    "gpu: tests requiring a CUDA GPU (e.g., RTX 5090)",
+    "phase0: Phase 0 governance and schema gate tests",
+    "phase1: Phase 1 Bambu Studio G-code and voxelizer gate tests",
+    "phase2: Phase 2 orthotropic static solver gate tests",
+    "phase3: Phase 3 physical dog-bone validation gate tests",
+    "phase4: Phase 4 transient dynamic shock wave gate tests",
+    "phase5: Phase 5 RTX 5090 scale and VTU export gate tests",
+    "phase6: Phase 6 post-yield plasticity and delamination gate tests",
+]
