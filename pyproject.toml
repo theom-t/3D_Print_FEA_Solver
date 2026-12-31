@@ -20,9 +20,11 @@ cuda = [
     "jax[cuda12]>=0.4.35",
 ]
 io = [
+    "matplotlib>=3.9.0",
     "meshio>=5.3.5",
 ]
 dev = [
+    "matplotlib>=3.9.0",
     "mypy>=1.13.0",
     "pytest>=8.3.0",
     "pytest-cov>=6.0.0",
@@ -48,7 +50,7 @@ disallow_untyped_defs = true
 disallow_incomplete_defs = true
 
 [[tool.mypy.overrides]]
-module = ["jax.*"]
+module = ["jax.*", "matplotlib.*", "scipy.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
